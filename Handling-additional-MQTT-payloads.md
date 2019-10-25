@@ -1,5 +1,7 @@
 # Handling additional MQTT payload formats
 
+### ***** THIS IS BETA. BREAKING CHANGES MAY BE INTRODUCED *****
+
 Out of the box MQTTSubscribe can handle the following MQTT payload formats:  
 Individual - each MQTT message has a single weather obsevation value and the topic is the name of it.  
 Keyword - each MQTT message has a set of observations in the form of ```name1=value1,name2=value2```.  
@@ -19,3 +21,5 @@ topic_manager: an instance of the TopicManager class. It's append method is call
 The get_callback method which returns the MQTT on_message callback routine.  
 
 The MQTT on_message callback. In the example this is _on_message. The parameters correspond to the signature of the MQTT on_message callback. It is responsible for processing the data into a WeeWx weather observation dictionary and calling the topic_manager append function.
+
+### ***** THIS IS BETA. BREAKING CHANGES MAY BE INTRODUCED *****

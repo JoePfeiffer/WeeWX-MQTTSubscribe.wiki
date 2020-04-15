@@ -1,0 +1,40 @@
+# Introduction to configuring MQTTSubscribe
+
+There are three major pieces to the MQTTSubscribe configuration. 
+
+## The [MQTTSubscribeDriver]/[MQTTSubscribeSection] section
+This configures the MQTT connection and any necessary WeeWX options.
+
+## The [[topics]] section
+This has the the MQTT topics that are to be subscribed to along with options used to control processing of the messages. Most of the options control if the message should be ignored due to its timestamp. See the [Date Time Processing](Date-Time-processing.md) page for a detailed explanation of these.
+
+The `unit_system` is used to set the unit system for messages that do not specify units.
+
+The topics are designated via [[[topic-name]]], with a separate subsection for each topic.
+
+## The [[message_callback]] section
+This contains the information necessary to parse the MQTT message into a WeeWX name/value dictionary. Out of the box MQTTSubscribe supports JSON formatted messages, name=value format, or a topic for each individual data element. Setting `type` to `json`, `keyword`, or `individual` selects the parser to use.
+
+full_topic_fieldname
+: Only used when type is ‘individual’. When True, the full topic (weather/outTemp) is used as the fieldname. When false, the topic furthest to the right is used.
+
+flatten_delimiter
+: Only used when type is ‘json’. When the json is nested, the delimiter between the hierarchies.
+        
+keyword_delimiter
+: Only used when type is ‘keyword’. The delimiter between fieldname and value pairs. (field1=value1, field2=value2).
+
+keyword_separator
+: Only used when type is ‘keyword’. The separator between fieldname and value pairs. (field1=value1, field2=value2).
+
+The [[[fields]]] subsection is used to configure any additional processing required after the data has been parsed into name/value pairs. Each incoming name that needs additional processing must have a [[[[fieldname]]]] subsection, where ‘fieldname’ is the incoming name.
+
+name
+: The WeeWX name.
+
+conversion_type
+: The conversion type (float, int, etc) necessary for WeeWX compatibility.
+
+contains_total
+: Set to `true` if the incoming data is cumulative (for example, rain total)
+

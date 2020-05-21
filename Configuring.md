@@ -27,14 +27,26 @@ keyword_delimiter
 keyword_separator
 : Only used when type is ‘keyword’. The separator between fieldname and value pairs. (field1=value1, field2=value2).
 
-The [[[fields]]] subsection is used to configure any additional processing required after the data has been parsed into name/value pairs. Each incoming name that needs additional processing must have a [[[[fieldname]]]] subsection, where ‘fieldname’ is the incoming name.
+The [[[fields]]] subsection is used in place of the [[[sensor-map]]] subsection present in other drivers to configure both the mapping from the field names used by your MQTT publisher to field names used by WeeWX, and any additional processing required after the data has been parsed into name/value pairs. Each incoming name that needs additional processing must have a [[[[fieldname]]]] subsection, where ‘fieldname’ is the incoming name.
 
 name
 : The WeeWX name.
 
+ignore
+: Set to 'true' if the field should be ignored.
+
 conversion_type
-: The conversion type (float, int, etc) necessary for WeeWX compatibility.
+: The conversion type (bool, float, or int) necessary for WeeWX compatibility.  The default is 'float'.
 
 contains_total
 : Set to `true` if the incoming data is cumulative (for example, rain total)
 
+As an example, if a weather station uses JSON format with fields 'model' (which should be ignored) and 'temperature_C' (which should be mapped to outTemp), this section could contain
+
+[[message_callback]]
+    type = json
+    [[[fields]]]
+        [[[[model]]]]
+            ignore = true
+        [[[[temperature_C]]]]
+            name = outTemp
